@@ -4,17 +4,9 @@
 
 ![Diagrama de casos de uso](img/diagrama-casos-de-uso.png)
 
-> Exportar a imagem com fundo branco e salvar em `docs/img/diagrama-casos-de-uso.png`.
 
 **Atores:** Membro; Bibliotecário/Administrador.
 
-**Pontos a ajustar no diagrama:**
-
-- Usar os mesmos nomes deste documento: *Realizar empréstimo*, *Registrar devolução*, *Solicitar reserva*.
-- *Registrar devolução* `<<include>>` *Calcular multa* (ou `<<extend>>`, se a multa só ocorrer com atraso).
-- *Solicitar reserva* `<<include>>` *Consultar acervo*.
-- *Realizar empréstimo* `<<include>>` *Verificar limite de empréstimos*.
-- O Membro não interage com *Registrar devolução*: ele entrega o exemplar fisicamente ao bibliotecário.
 
 ## UC01: Realizar empréstimo
 
