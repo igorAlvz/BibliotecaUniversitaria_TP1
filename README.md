@@ -22,7 +22,14 @@ Projeto de bloco: sistema de biblioteca que evolui de um programa standalone (CL
 
 Requisitos: JDK 21 (LTS).
 
-Abra o projeto no IntelliJ IDEA e execute a classe `Main`.
+Na raiz do repositório, rode:
+
+```bash
+javac -d out src/Main.java
+java -cp out Main
+```
+
+Ou abra o projeto no IntelliJ IDEA e execute a classe `Main`.
 
 
 
