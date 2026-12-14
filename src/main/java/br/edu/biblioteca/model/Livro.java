@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Obra do acervo. Compõe seus exemplares físicos (composição 1 para 0..*). */
 public class Livro {
     private final String titulo;
     private final String autor;

@@ -21,11 +21,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Fachada do sistema: concentra as regras de negócio (RN01 a RN04) e guarda os dados
- * em coleções. Livros, membros e exemplares ficam em mapas indexados pela chave natural
- * (ISBN, matrícula, código de patrimônio); empréstimos e reservas, em listas.
- */
+
 public class Biblioteca {
     private final Map<String, Livro> livros = new LinkedHashMap<>();
     private final Map<String, Membro> membros = new LinkedHashMap<>();
@@ -33,7 +29,6 @@ public class Biblioteca {
     private final List<Emprestimo> emprestimos = new ArrayList<>();
     private final List<Reserva> reservas = new ArrayList<>();
 
-    // ---------------- cadastros (RF02, RF03, RF04) ----------------
 
     public Livro cadastrarLivro(String titulo, String autor, String isbn) throws DadosInvalidosException {
         exigirPreenchido(titulo, "título");
@@ -77,9 +72,7 @@ public class Biblioteca {
         return membro;
     }
 
-    // ---------------- consulta (RF01) ----------------
 
-    /** Busca por título, autor ou ISBN (sem diferenciar maiúsculas); termo vazio lista tudo. */
     public List<Livro> consultarAcervo(String termo) {
         String t = termo == null ? "" : termo.trim().toLowerCase();
         List<Livro> resultado = new ArrayList<>();
@@ -94,7 +87,6 @@ public class Biblioteca {
         return resultado;
     }
 
-    // ---------------- UC01: realizar empréstimo (RF05, RF06, RF11) ----------------
 
     public Emprestimo realizarEmprestimo(String matricula, String codigoExemplar, LocalDate data)
             throws MembroNaoEncontradoException, ExemplarNaoEncontradoException,
@@ -113,7 +105,6 @@ public class Biblioteca {
         return emprestimo;
     }
 
-    // ---------------- UC02: registrar devolução (RF07, RF08, RF09) ----------------
 
     public Emprestimo registrarDevolucao(String codigoExemplar, LocalDate dataDevolucao)
             throws EmprestimoNaoEncontradoException {
@@ -123,7 +114,6 @@ public class Biblioteca {
         return emprestimo;
     }
 
-    // ---------------- UC03: solicitar reserva (RF13, RF14, RF15) ----------------
 
     public Reserva solicitarReserva(String matricula, String isbn, LocalDate data)
             throws MembroNaoEncontradoException, LivroNaoEncontradoException, ReservaNaoPermitidaException {
@@ -144,7 +134,6 @@ public class Biblioteca {
         return reserva;
     }
 
-    // ---------------- consultas auxiliares (RF12) ----------------
 
     public List<Emprestimo> listarEmprestimosAtivos(String matricula) throws MembroNaoEncontradoException {
         Membro membro = buscarMembro(matricula);

@@ -3,7 +3,6 @@ package br.edu.biblioteca.model;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-/** Registro de um exemplar emprestado a um membro. Ativo enquanto não houver devolução. */
 public class Emprestimo {
     private final Exemplar exemplar;
     private final Membro membro;
@@ -21,10 +20,6 @@ public class Emprestimo {
 
     public boolean isAtivo() { return dataDevolucao == null; }
 
-    /**
-     * Encerra o empréstimo. Há multa se a devolução ocorrer depois do prazo;
-     * devolver no último dia do prazo não gera multa (suposição S2).
-     */
     public void registrarDevolucao(LocalDate data) {
         if (data.isBefore(dataRetirada)) {
             throw new IllegalArgumentException("A data de devolução não pode ser anterior à retirada.");

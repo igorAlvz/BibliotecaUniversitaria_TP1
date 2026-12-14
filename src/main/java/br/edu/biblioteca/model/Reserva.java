@@ -2,7 +2,6 @@ package br.edu.biblioteca.model;
 
 import java.time.LocalDate;
 
-/** Reserva de um livro por um membro (suposição S3: a reserva é por livro). */
 public class Reserva {
     private final Livro livro;
     private final Membro membro;

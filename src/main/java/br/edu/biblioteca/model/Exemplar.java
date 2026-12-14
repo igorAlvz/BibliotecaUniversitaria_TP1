@@ -1,6 +1,5 @@
 package br.edu.biblioteca.model;
 
-/** Cópia física de um Livro, identificada pelo código de patrimônio. */
 public class Exemplar {
     private final String codigoPatrimonio;
     private final EstadoConservacao estado;

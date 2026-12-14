@@ -16,7 +16,6 @@ import java.util.Locale;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
-/** Interface de linha de comando (RNF05). Só interage com o usuário; as regras ficam em Biblioteca. */
 public class Main {
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final Locale PT_BR = Locale.of("pt", "BR");
@@ -80,7 +79,6 @@ public class Main {
         }
     }
 
-    // ---------------- opções do menu ----------------
 
     private void consultarAcervo() {
         String termo = ler("Termo de busca (titulo, autor ou ISBN; vazio lista tudo): ");
@@ -149,7 +147,6 @@ public class Main {
         }
     }
 
-    // ---------------- leitura segura de entrada ----------------
 
     private String ler(String mensagem) {
         System.out.print(mensagem);
@@ -174,7 +171,6 @@ public class Main {
         return LocalDate.now();
     }
 
-    // ---------------- dados de teste (apenas para demonstração) ----------------
 
     private void carregarDadosDeTeste() {
         try {
