@@ -1,7 +1,7 @@
 # Sistema de Gestão de Biblioteca Universitária
 
 **Aluno:** Igor Thiago Alves Oliveira
-**Disciplina:** <código da disciplina> | **Entrega:** TP1 | **Data:** 16/11/2026
+**Disciplina:** GRLADSR1C2-N2-L1 | **Entrega:** TP1 | **Data:** 16/11/2026
 
 Projeto de bloco: sistema de biblioteca que evolui de um programa standalone (CLI) para um serviço web com persistência, API e autenticação (Java).
 
@@ -22,12 +22,9 @@ Projeto de bloco: sistema de biblioteca que evolui de um programa standalone (CL
 
 Requisitos: JDK 21 (LTS).
 
-```bash
-javac -d out src/Main.java
-java -cp out Main
-```
+Abra o projeto no IntelliJ IDEA e execute a classe `Main`.
 
-> Ajuste o caminho conforme a estrutura final do projeto.
+
 
 ## Links
 
