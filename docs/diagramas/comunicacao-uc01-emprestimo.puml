@@ -1,0 +1,27 @@
+@startuml
+skinparam dpi 130
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam roundcorner 8
+skinparam ArrowColor #333333
+skinparam ClassBorderColor #333333
+skinparam SequenceMessageAlign center
+title Diagrama de comunicação - UC01 Realizar empréstimo
+left to right direction
+object "Bibliotecário" as B
+object ":Main" as M
+object ":Biblioteca" as Bib
+object "membro:Membro" as Mem
+object "exemplar:Exemplar" as Ex
+object ":Emprestimo" as Emp
+
+B --> M : 1: informa matrícula e código
+M --> Bib : 2: realizarEmprestimo(matricula, codigo, data)
+Bib --> Bib : 2.1: buscarMembro(matricula)
+Bib --> Bib : 2.2: buscarExemplar(codigo)
+Bib --> Ex : 2.3: isDisponivel()
+Bib --> Mem : 2.4: getLimiteEmprestimos()
+Bib --> Emp : 2.5: «create» new Emprestimo(exemplar, membro, data)
+Emp --> Mem : 2.5.1: getPrazoEmprestimoDias()
+Bib --> Ex : 2.6: emprestar()
+@enduml

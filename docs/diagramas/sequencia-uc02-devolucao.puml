@@ -1,0 +1,34 @@
+@startuml
+skinparam dpi 130
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam roundcorner 8
+skinparam ArrowColor #333333
+skinparam ClassBorderColor #333333
+skinparam SequenceMessageAlign center
+title Diagrama de sequência - UC02 Registrar devolução
+actor Bibliotecário as B
+participant ":Main" as M
+participant ":Biblioteca" as Bib
+participant "emprestimo:Emprestimo" as Emp
+participant ":Multa" as Mul
+participant "exemplar:Exemplar" as Ex
+
+B -> M : informa código do exemplar e data
+M -> Bib : registrarDevolucao(codigo, data)
+activate Bib
+Bib -> Bib : buscarEmprestimoAtivo(codigo)
+alt sem empréstimo ativo (3a)
+  Bib --> M : EmprestimoNaoEncontradoException
+else empréstimo localizado
+  Bib -> Emp : registrarDevolucao(data)
+  Emp -> Emp : calcula dias de atraso
+  alt há atraso (6a)
+    Emp -> Mul ** : new Multa(dias, valorPorDia)
+  end
+  Bib -> Ex : devolver()
+  Bib --> M : emprestimo
+end
+deactivate Bib
+M --> B : confirmação (com valor da multa, se houver)
+@enduml

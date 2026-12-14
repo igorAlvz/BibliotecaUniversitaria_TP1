@@ -1,0 +1,110 @@
+@startuml
+skinparam dpi 130
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam roundcorner 8
+skinparam ArrowColor #333333
+skinparam ClassBorderColor #333333
+skinparam SequenceMessageAlign center
+title Diagrama de classes - Sistema de Gestão de Biblioteca Universitária
+left to right direction
+skinparam classAttributeIconSize 0
+
+class Biblioteca <<service>> {
+  - livros : Map<String, Livro>
+  - membros : Map<String, Membro>
+  - exemplares : Map<String, Exemplar>
+  - emprestimos : List<Emprestimo>
+  - reservas : List<Reserva>
+  + cadastrarLivro(titulo, autor, isbn) : Livro
+  + cadastrarExemplar(isbn, codigo, estado) : Exemplar
+  + cadastrarMembro(tipo, nome, matricula) : Membro
+  + consultarAcervo(termo) : List<Livro>
+  + realizarEmprestimo(matricula, codigo, data) : Emprestimo
+  + registrarDevolucao(codigo, data) : Emprestimo
+  + solicitarReserva(matricula, isbn, data) : Reserva
+  + listarEmprestimosAtivos(matricula) : List<Emprestimo>
+  + contarEmprestimosAtivos(membro) : int
+}
+
+class Livro {
+  - titulo : String
+  - autor : String
+  - isbn : String
+  - exemplares : List<Exemplar>
+  + adicionarExemplar(exemplar)
+  + possuiExemplarDisponivel() : boolean
+  + todosExemplaresEmprestados() : boolean
+}
+
+class Exemplar {
+  - codigoPatrimonio : String
+  - estado : EstadoConservacao
+  - disponivel : boolean
+  + emprestar()
+  + devolver()
+  + isDisponivel() : boolean
+}
+
+enum EstadoConservacao {
+  NOVO
+  BOM
+  REGULAR
+  DANIFICADO
+}
+
+abstract class Membro {
+  - nome : String
+  - matricula : String
+  + {abstract} getTipo() : String
+  + getPrazoEmprestimoDias() : int
+  + getLimiteEmprestimos() : int
+  + {static} criar(tipo, nome, matricula) : Membro
+}
+
+class Aluno {
+  + getTipo() : String
+}
+class Professor {
+  + getTipo() : String
+}
+class Funcionario {
+  + getTipo() : String
+}
+
+class Emprestimo {
+  - dataRetirada : LocalDate
+  - prazoDevolucao : LocalDate
+  - dataDevolucao : LocalDate
+  + isAtivo() : boolean
+  + registrarDevolucao(data)
+  + temMulta() : boolean
+}
+
+class Multa {
+  - diasAtraso : long
+  - valorPorDia : BigDecimal
+  + getValorTotal() : BigDecimal
+}
+
+class Reserva {
+  - dataReserva : LocalDate
+}
+
+Membro <|-- Aluno
+Membro <|-- Professor
+Membro <|-- Funcionario
+
+Livro "1" *-- "0..*" Exemplar : é composto por
+Exemplar --> EstadoConservacao
+Emprestimo "1" *-- "0..1" Multa : gera
+Emprestimo "0..*" --> "1" Exemplar : de
+Emprestimo "0..*" --> "1" Membro : realizado por
+Reserva "0..*" --> "1" Livro : reserva
+Reserva "0..*" --> "1" Membro : solicitada por
+
+Biblioteca o-- "0..*" Livro
+Biblioteca o-- "0..*" Membro
+Biblioteca o-- "0..*" Emprestimo
+Biblioteca o-- "0..*" Reserva
+@enduml

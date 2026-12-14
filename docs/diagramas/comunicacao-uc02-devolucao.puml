@@ -1,0 +1,24 @@
+@startuml
+skinparam dpi 130
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam roundcorner 8
+skinparam ArrowColor #333333
+skinparam ClassBorderColor #333333
+skinparam SequenceMessageAlign center
+title Diagrama de comunicação - UC02 Registrar devolução
+left to right direction
+object "Bibliotecário" as B
+object ":Main" as M
+object ":Biblioteca" as Bib
+object "emprestimo:Emprestimo" as Emp
+object ":Multa" as Mul
+object "exemplar:Exemplar" as Ex
+
+B --> M : 1: informa código e data
+M --> Bib : 2: registrarDevolucao(codigo, data)
+Bib --> Bib : 2.1: buscarEmprestimoAtivo(codigo)
+Bib --> Emp : 2.2: registrarDevolucao(data)
+Emp --> Mul : 2.2.1: [há atraso] «create» new Multa(dias, valorPorDia)
+Bib --> Ex : 2.3: devolver()
+@enduml

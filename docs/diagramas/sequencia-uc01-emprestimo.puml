@@ -1,0 +1,50 @@
+@startuml
+skinparam dpi 130
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam roundcorner 8
+skinparam ArrowColor #333333
+skinparam ClassBorderColor #333333
+skinparam SequenceMessageAlign center
+title Diagrama de sequência - UC01 Realizar empréstimo
+actor Bibliotecário as B
+participant ":Main" as M
+participant ":Biblioteca" as Bib
+participant "membro:Membro" as Mem
+participant "exemplar:Exemplar" as Ex
+participant ":Emprestimo" as Emp
+
+B -> M : informa matrícula e código do exemplar
+M -> Bib : realizarEmprestimo(matricula, codigo, data)
+activate Bib
+Bib -> Bib : buscarMembro(matricula)
+alt membro não cadastrado (3a)
+  Bib --> M : MembroNaoEncontradoException
+else membro encontrado
+  Bib -> Bib : buscarExemplar(codigo)
+  alt exemplar inexistente (4a)
+    Bib --> M : ExemplarNaoEncontradoException
+  else exemplar encontrado
+    Bib -> Ex : isDisponivel()
+    Ex --> Bib : disponivel
+    alt indisponível (5a)
+      Bib --> M : ExemplarIndisponivelException
+    else disponível
+      Bib -> Bib : contarEmprestimosAtivos(membro)
+      Bib -> Mem : getLimiteEmprestimos()
+      Mem --> Bib : 3
+      alt limite atingido (6a)
+        Bib --> M : LimiteEmprestimosException
+      else dentro do limite
+        Bib -> Emp ** : new Emprestimo(exemplar, membro, data)
+        Emp -> Mem : getPrazoEmprestimoDias()
+        Mem --> Emp : 14
+        Bib -> Ex : emprestar()
+        Bib --> M : emprestimo
+      end
+    end
+  end
+end
+deactivate Bib
+M --> B : confirmação com o prazo de devolução
+@enduml

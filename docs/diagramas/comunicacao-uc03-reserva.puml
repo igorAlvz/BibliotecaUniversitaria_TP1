@@ -1,0 +1,24 @@
+@startuml
+skinparam dpi 130
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam roundcorner 8
+skinparam ArrowColor #333333
+skinparam ClassBorderColor #333333
+skinparam SequenceMessageAlign center
+title Diagrama de comunicação - UC03 Solicitar reserva
+left to right direction
+object "Membro" as U
+object ":Main" as M
+object ":Biblioteca" as Bib
+object "livro:Livro" as L
+object ":Reserva" as R
+
+U --> M : 1: consulta e informa matrícula e ISBN
+M --> Bib : 2: consultarAcervo(termo)
+M --> Bib : 3: solicitarReserva(matricula, isbn, data)
+Bib --> Bib : 3.1: buscarMembro(matricula)
+Bib --> Bib : 3.2: buscarLivro(isbn)
+Bib --> L : 3.3: todosExemplaresEmprestados()
+Bib --> R : 3.4: [sem duplicidade] «create» new Reserva(livro, membro, data)
+@enduml

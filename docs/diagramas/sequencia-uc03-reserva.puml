@@ -1,0 +1,42 @@
+@startuml
+skinparam dpi 130
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam roundcorner 8
+skinparam ArrowColor #333333
+skinparam ClassBorderColor #333333
+skinparam SequenceMessageAlign center
+title Diagrama de sequência - UC03 Solicitar reserva
+actor Membro as U
+participant ":Main" as M
+participant ":Biblioteca" as Bib
+participant "livro:Livro" as L
+participant ":Reserva" as R
+
+U -> M : consulta o acervo
+M -> Bib : consultarAcervo(termo)
+Bib --> M : lista de livros
+U -> M : informa matrícula e ISBN do livro
+M -> Bib : solicitarReserva(matricula, isbn, data)
+activate Bib
+Bib -> Bib : buscarMembro(matricula)
+Bib -> Bib : buscarLivro(isbn)
+alt livro não cadastrado (2a)
+  Bib --> M : LivroNaoEncontradoException
+else livro encontrado
+  Bib -> L : todosExemplaresEmprestados()
+  L --> Bib : resultado
+  alt há exemplar disponível (4a)
+    Bib --> M : ReservaNaoPermitidaException
+  else todos emprestados
+    alt reserva duplicada (5a)
+      Bib --> M : ReservaNaoPermitidaException
+    else sem duplicidade
+      Bib -> R ** : new Reserva(livro, membro, data)
+      Bib --> M : reserva
+    end
+  end
+end
+deactivate Bib
+M --> U : confirmação da reserva
+@enduml
