@@ -13,13 +13,13 @@ Projeto de bloco: sistema de biblioteca que evolui de um programa standalone (CL
 
 ## Documentação
 
-| Documento | Conteúdo |
-|---|---|
-| [docs/requisitos.md](docs/requisitos.md) | Requisitos funcionais, não funcionais e regras de negócio |
-| [docs/casos-de-uso.md](docs/casos-de-uso.md) | Diagrama e especificação dos casos de uso (TP1) |
-| [docs/justificativa-escopo.md](docs/justificativa-escopo.md) | Recorte, itens adiados e suposições |
-| [docs/modelagem.md](docs/modelagem.md) | Diagrama de classes, sequência e comunicação (TP2) |
-| [docs/rastreabilidade.md](docs/rastreabilidade.md) | Relatório modelo-código e divergências (TP2) |
+| Documento                                                    | Conteúdo                                                  |
+| ------------------------------------------------------------ | --------------------------------------------------------- |
+| [docs/requisitos.md](docs/requisitos.md)                     | Requisitos funcionais, não funcionais e regras de negócio |
+| [docs/casos-de-uso.md](docs/casos-de-uso.md)                 | Diagrama e especificação dos casos de uso (TP1)           |
+| [docs/justificativa-escopo.md](docs/justificativa-escopo.md) | Recorte, itens adiados e suposições                       |
+| [docs/modelagem.md](docs/modelagem.md)                       | Diagrama de classes, sequência e comunicação (TP2)        |
+| [docs/rastreabilidade.md](docs/rastreabilidade.md)           | Relatório modelo-código e divergências (TP2)              |
 
 ## Estrutura
 
@@ -46,4 +46,4 @@ O programa já inicia com livros, exemplares e membros de teste (matrículas 202
 
 ## Links
 
-- Vídeo: https://drive.google.com/file/d/1Xn_ewKvqe9NQIS3iPUqORANXwV125NTD/view?usp=sharing
+- Vídeo: https://youtu.be/IB5XWQvMw50?si=yfN8gssDRehpS-f-

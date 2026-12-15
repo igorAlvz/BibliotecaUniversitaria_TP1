@@ -20,7 +20,6 @@ public class Livro {
     public String getAutor() { return autor; }
     public String getIsbn() { return isbn; }
 
-    /** Visão somente leitura: quem altera a lista é o próprio Livro. */
     public List<Exemplar> getExemplares() {
         return Collections.unmodifiableList(exemplares);
     }
